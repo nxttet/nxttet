@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nxttet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #10101a;
+    --bg3: #16162a;
+    --card: #13131f;
+    --card-border: #1e1e35;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --neon-pink: #ff4dff;
+    --neon-cyan: #00f5ff;
+    --neon-purple: #b44dff;
+    --neon-lime: #aaff00;
+    --accent: #ff4dff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(180, 77, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180, 77, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .nav-logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .nav-logo span {
+    color: var(--neon-pink);
+    text-shadow: 0 0 12px var(--neon-pink);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--neon-cyan); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .name {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text);
+  }
+
+  .hero h1 .name-filled {
+    display: block;
+    color: var(--text);
+  }
+
+  .glow-word {
+    color: var(--neon-pink);
+    text-shadow:
+      0 0 20px var(--neon-pink),
+      0 0 60px rgba(255, 77, 255, 0.4);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--neon-pink);
+    color: #0a0a0f;
+    box-shadow: 0 0 24px rgba(255, 77, 255, 0.4);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(255, 77, 255, 0.7);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--card-border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* ── STATUS BADGE ── */
+  .status-bar {
+    margin-top: 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--neon-lime);
+    box-shadow: 0 0 8px var(--neon-lime);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--neon-purple);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+  }
+
+  /* ── PLATFORMS ── */
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .platform-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .platform-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+
+  .platform-card:hover {
+    transform: translateY(-4px);
+    border-color: transparent;
+  }
+
+  .platform-card:hover::before { opacity: 1; }
+
+  /* YouTube */
+  .card-yt::before { box-shadow: inset 0 0 0 1px #ff4444; background: radial-gradient(ellipse at top left, rgba(255,68,68,0.08), transparent); }
+  .card-yt:hover { box-shadow: 0 8px 32px rgba(255,68,68,0.2); }
+  .icon-yt { color: #ff4444; }
+
+  /* Twitch */
+  .card-tw::before { box-shadow: inset 0 0 0 1px #9146ff; background: radial-gradient(ellipse at top left, rgba(145,70,255,0.08), transparent); }
+  .card-tw:hover { box-shadow: 0 8px 32px rgba(145,70,255,0.2); }
+  .icon-tw { color: #9146ff; }
+
+  /* Discord */
+  .card-dc::before { box-shadow: inset 0 0 0 1px #5865f2; background: radial-gradient(ellipse at top left, rgba(88,101,242,0.08), transparent); }
+  .card-dc:hover { box-shadow: 0 8px 32px rgba(88,101,242,0.2); }
+  .icon-dc { color: #5865f2; }
+
+  /* TikTok */
+  .card-tt::before { box-shadow: inset 0 0 0 1px #69c9d0; background: radial-gradient(ellipse at top left, rgba(105,201,208,0.08), transparent); }
+  .card-tt:hover { box-shadow: 0 8px 32px rgba(105,201,208,0.2); }
+  .icon-tt { color: #69c9d0; }
+
+  /* Easy Donate */
+.card-ed::before { box-shadow: inset 0 0 0 1px #f5a623; background: radial-gradient(ellipse at top left, rgba(245,166,35,0.08), transparent); }
+.card-ed:hover { box-shadow: 0 8px 32px rgba(245,166,35,0.2); }
+.icon-ed { color: #f5a623; }
+
+  .platform-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .platform-icon-wrap svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .platform-name {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .platform-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .platform-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+
+  .platform-card:hover .platform-link { opacity: 1; }
+
+  /* ── ABOUT ── */
+  .about-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+
+  .tag-pink { color: var(--neon-pink); border-color: rgba(255,77,255,0.3); background: rgba(255,77,255,0.06); }
+  .tag-cyan { color: var(--neon-cyan); border-color: rgba(0,245,255,0.3); background: rgba(0,245,255,0.06); }
+  .tag-purple { color: var(--neon-purple); border-color: rgba(180,77,255,0.3); background: rgba(180,77,255,0.06); }
+  .tag-lime { color: var(--neon-lime); border-color: rgba(170,255,0,0.3); background: rgba(170,255,0,0.06); }
+
+  .stats-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--neon-pink);
+    text-shadow: 0 0 16px rgba(255,77,255,0.5);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--card-border);
+    margin: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  footer span {
+    color: var(--neon-pink);
+    text-shadow: 0 0 8px var(--neon-pink);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .about-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .hero h1 { font-size: clamp(2.8rem, 14vw, 5rem); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">nxttet</div>
+  <ul class="nav-links">
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#Donate">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">✦ Content Creator</div>
+  <h1>
+    <span class="name-filled glow-word">nxttet</span>
+  </h1>
+  <p class="hero-sub">
+    สร้างคอนเทนต์ สตรีม เล่นเกม และทุกอย่างในแบบของตัวเอง — ยินดีต้อนรับสู่จักรวาลของ nxttet
+  </p>
+  <div class="hero-cta">
+    <a href="#platforms" class="btn btn-primary">ติดตามได้เลย ↓</a>
+    <a href="#about" class="btn btn-outline">รู้จักกันก่อน</a>
+  </div>
+  <div class="status-bar">
+    <div class="status-dot"></div>
+    <span>กำลังสร้างคอนเทนต์อยู่</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="section-label">// find me here</div>
+  <h2 class="section-title">ติดตามได้ทุกที่</h2>
+  <div class="platforms-grid">
+
+    <a href="https://www.youtube.com/@nuttethd" target="_blank" class="platform-card card-yt">
+      <div class="platform-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-yt"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </div>
+      <div>
+        <div class="platform-name">YouTube</div>
+        <div class="platform-desc">วิดีโอ คลิปเกม คอนเทนต์สนุกๆ อัพโหลดสม่ำเสมอ</div>
+      </div>
+      <div class="platform-link icon-yt">youtube.com/@nutntet →</div>
+    </a>
+
+    <a href="https://twitch.tv/nxttet" target="_blank" class="platform-card card-tw">
+      <div class="platform-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-tw"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+      </div>
+      <div>
+        <div class="platform-name">Twitch</div>
+        <div class="platform-desc">Live stream เกม พูดคุย และกิจกรรมสดๆ มาแฮงค์ด้วยกัน</div>
+      </div>
+      <div class="platform-link icon-tw">twitch.tv/nxttet →</div>
+    </a>
+
+    <a href="https://discord.gg/35BcGH6QnK" target="_blank" class="platform-card card-dc">
+      <div class="platform-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-dc"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.08.112 18.104.131 18.12a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+      </div>
+      <div>
+        <div class="platform-name">Discord</div>
+        <div class="platform-desc">คอมมูนิตี้ พูดคุย หาทีม และกิจกรรมสมาชิก</div>
+      </div>
+      <div class="platform-link icon-dc">discord.gg/nxttet →</div>
+    </a>
+
+    <a href="https://tiktok.com/@nxttet" target="_blank" class="platform-card card-tt">
+      <div class="platform-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-tt"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+      </div>
+      <div>
+        <div class="platform-name">TikTok</div>
+        <div class="platform-desc">คลิปสั้น ไฮไลท์สตรีม และคอนเทนต์แบบ casual</div>
+      </div>
+      <div class="platform-link icon-tt">tiktok.com/@nxttet →</div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// who is nxttet</div>
+  <h2 class="section-title">เกี่ยวกับ nxttet</h2>
+  <div class="about-wrap">
+    <div class="about-text">
+      <p>สวัสดีครับ ผม <strong>นอตอ นัทเต็ด</strong> หรือว่า <strong>นัท</strong> นี่แหละครับ — คนทำคอนเทนต์ที่ชอบเกม ชอบสตรีม และชอบสร้างสรรค์สิ่งใหม่ๆ บนโลก online</p>
+      <p>ไม่ว่าจะเป็น <strong>เกม Action</strong> ไปจนถึง <strong>Roblox</strong> ผมทำคอนเทนต์ในแบบที่เป็นตัวเอง — ตรงไปตรงมา สนุก และมีมุกตลอดเวลา</p>
+      <p>ถ้าอยากร่วมสนุกหรือแค่มาแฮงค์ด้วยกัน ยินดีต้อนรับเสมอครับ</p>
+      <div class="tags">
+        <span class="tag tag-pink">Gaming</span>
+        <span class="tag tag-cyan">Streaming</span>
+        <span class="tag tag-purple">Valorant</span>
+        <span class="tag tag-lime">Content Creator</span>
+        <span class="tag tag-pink">TH 🇹🇭</span>
+      </div>
+    </div>
+    <div class="stats-box">
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">ชั่วโมงเล่นเกม</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--neon-cyan);text-shadow:0 0 16px rgba(0,245,255,0.5)">24/7</div>
+        <div class="stat-label">Grind Mode</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--neon-purple);text-shadow:0 0 16px rgba(180,77,255,0.5)">4</div>
+        <div class="stat-label">Platform</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--neon-lime);text-shadow:0 0 16px rgba(170,255,0,0.4)">1</div>
+        <div class="stat-label">ตัวผม (unique)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Donate">
+  <div class="section-label">// DONATE</div>
+  <h2 class="section-title">สนับสนุนผมได้ที่</h2>
+  <div class="platforms-grid">
+
+    <a href="https://easydonate.app/nxttet" target="_blank" class="platform-card card-ed">
+      <div class="platform-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="icon-ed">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="platform-name">Easy Donate</div>
+        <div class="platform-desc">สนับสนุน nxttet ผ่าน Easy Donate ได้เลยครับ ขอบคุณทุกการสนับสนุนเสมอ 🙏</div>
+      </div>
+      <div class="platform-link icon-ed">easydonate.app/nxttet →</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  made with <span> ♥ </span> by nxttet · 2026
+</footer>
+
+</body>
+</html>
